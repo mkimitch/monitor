@@ -1,0 +1,70 @@
+services:
+  # Network monitoring
+  - name: http-example
+    command:
+      [
+        'powershell',
+        '-NoProfile',
+        '-Command',
+        'scripts\check_http.ps1',
+        '-url',
+        'https://example.com',
+      ]
+    interval: '30s'
+    timeout: '10s'
+    retries: 2
+
+  - name: ping-gateway
+    command:
+      [
+        'powershell',
+        '-NoProfile',
+        '-Command',
+        'scripts\check_ping.ps1',
+        '-target',
+        '192.168.1.1',
+      ]
+    interval: '60s'
+    timeout: '5s'
+    retries: 1
+
+  - name: ping-google-dns
+    command:
+      [
+        'powershell',
+        '-NoProfile',
+        '-Command',
+        'scripts\check_ping.ps1',
+        '-target',
+        '8.8.8.8',
+      ]
+    interval: '120s'
+    timeout: '5s'
+    retries: 1
+
+  # System resource monitoring
+  - name: cpu-usage
+    command: ['powershell', '-NoProfile', '-Command', 'scripts\check_cpu.ps1']
+    interval: '30s'
+    timeout: '5s'
+    retries: 0
+
+  - name: memory-usage
+    command:
+      ['powershell', '-NoProfile', '-Command', 'scripts\check_memory.ps1']
+    interval: '30s'
+    timeout: '5s'
+    retries: 0
+
+  - name: disk-usage-all
+    command:
+      ['powershell', '-NoProfile', '-Command', 'scripts\check_all_disks.ps1']
+    interval: '300s'
+    timeout: '5s'
+    retries: 0
+
+  - name: system-temp
+    command: ['powershell', '-NoProfile', '-Command', 'scripts\check_temp_lhm.ps1']
+    interval: '60s'
+    timeout: '5s'
+    retries: 0
